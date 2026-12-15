@@ -4,16 +4,18 @@ import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 import {BrowserRouter} from 'react-router'
-import Home_Task from './Task/Home_Task';
+import Practice from './Tasks3/Practice';
+import Dashboard from './Tasks3/Dashboard';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
-  // <React.StrictMode>
+  <React.StrictMode>
     <BrowserRouter>
-    {/* <Home_Task /> */}
+   {/* <Practice/> */}
+   
     <App/>
     </BrowserRouter>
-  // </React.StrictMode>
+   </React.StrictMode>
 );
 
 // If you want to start measuring performance in your app, pass a function

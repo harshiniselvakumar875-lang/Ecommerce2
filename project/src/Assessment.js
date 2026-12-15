@@ -19,6 +19,7 @@ function Assessment() {
 
         <h1>Age Calculator</h1>
         <button onClick={calculate}>Calculate</button>
+ 
         <p>{age}</p>
         <h1>Random Number Generator</h1>
         {/* <button onClick={random}>Random Number</button> */}
