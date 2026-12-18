@@ -15,7 +15,7 @@ function Assessment() {
   return (
     <div className={dark ? "app":"app1"}>
         <h1>Theme Changer</h1>
-        <button onClick={value}>{dark?"Light Mode ☀️":"Dark Mode🌙"}</button>
+        <button onClick={value}>{dark?"Light Mode ☀️":"Dark Mode 🌙"}</button>
 
         <h1>Age Calculator</h1>
         <button onClick={calculate}>Calculate</button>

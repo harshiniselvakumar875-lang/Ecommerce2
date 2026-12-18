@@ -6,7 +6,7 @@ const OrderTracking=()=> {
     const [search,setSearch]=useState("");
 
 useEffect(()=>{
-    axios.get("http://localhost:5000/order")
+    axios.get("http://localhost:5000/products")
     .then((res)=>{ setOrder(res.data)})
 
 },[])
@@ -18,14 +18,14 @@ console.log(order);
 //         "message":"hello"
 //     })
 // }
-const filtervalue= order.filter((item)=>item.orderId.toString().includes(search));
+//const filtervalue= order.filter((item)=>item.orderId.includes(search));
   return (
     <div style={{textAlign:"center"}}>
         <input onChange={(e)=>setSearch(e.target.value)}/><br/><br/>
         {search}
         <h1>OrderTracking</h1>
         {/* <button onClick={poste}>Click me !!</button> */}
-          { filtervalue.map((x)=>{
+          { order.map((x)=>{
             return(
             <>
             <h2>{x.orderId}</h2>

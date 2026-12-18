@@ -907,14 +907,33 @@ import React from 'react'
 import OrderTracking from './OrderTracking';
 import MongoData from './MongoData.js';
 import RegisterPage from './RegisterPage.js';
+import DataSharing from './DataSharing.js'
+import LoginPage from './LoginPage.js'
+import Ecommerce from './Ecommerce.js'
 function App() {
   return (
     <div>
-      {/* <OrderTracking/> */}
-      <MongoData/>
+      {/* <OrderTracking/>  */}
+      {/* <MongoData/>
       {/* <RegisterPage/> */}
+      <DataSharing/>
+      {/* <Ecommerce/> */}
     </div>
   )
 }
 
 export default App
+
+
+// import {useState,useEffect} from 'react'
+
+// function App(){
+//   const[name,setName]=useState('')
+  
+// return(
+//   <div>
+//     <h1>Just for an practice</h1>
+//   </div>
+// )
+// }
+// export default App

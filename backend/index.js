@@ -39,33 +39,27 @@
 
 
 
-const express = require('express');
-const cors = require('cors');
-const mongoose = require('mongoose');
+// const express = require('express');
+// const cors = require('cors');
+// const mongoose = require('mongoose');
 
-require('dotenv').config();
+// require('dotenv').config();
 
-console.log(process.env.NAME);
+// console.log(process.env.NAME);
 
-const PORT = 5000;
-const app = express();
-app.use(express.json())
-app.use(cors());
-app.listen(PORT, (req, res) => {
-  console.log(`Server is running ${PORT}`)
-})
+// const PORT = 5000;
+// const app = express();
+// app.use(express.json())
+// app.use(cors());
+// app.listen(PORT, (req, res) => {
+//   console.log(`Server is running ${PORT}`)
+// })
 
 // app.post('/less',(req,res)=>{
 //     console.log(req.body)
 //     res.send(req.body);
 //  })
 
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => {
-    console.log("MongoDB is connected");
-  }).catch(() => {
-    console.log("MongoDB is not connected");
-  })
 // const value=mongoose.model("values",{name:String})
 // app.post('/name',(req,res)=>{
 //     const newItems=value.create(req.body)
@@ -216,9 +210,7 @@ mongoose.connect(process.env.MONGO_URI)
 // app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 
-// app.listen(PORT,(req,res)=>{
-//     console.log(`Server is running http://localhost:${PORT}`)
-// })
+
 // // app.get("/",(req,res)=>{
 // //     res.send("app is working");
 // // })
@@ -364,27 +356,69 @@ mongoose.connect(process.env.MONGO_URI)
 // app.listen(5000, () => console.log('Server running on http://localhost:5000'));
 
 
+const express = require("express");
+const mongoose = require("mongoose");
+const cors = require("cors");
+require('dotenv').config()
+const PORT=process.env.PORT
 
-const userSchema = new mongoose.Schema({
-  stud_id: {
-    type: Number,
-    required: false,
-    unique: true
-  },
-  name: { type: String, default: 'name' },
-  email: { type: String, lowercase: false },
-  pass: Number,
-  status: Boolean
-});
-const Item = mongoose.model("item", userSchema)
-app.post('/add', async (req, res) => {
-  console.log(req.body);
-  const user = await Item.create(req.body);
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+app.listen(PORT,(req,res)=>{
+    console.log(`Server is running http://localhost:${PORT}`)
 })
 
-// app.get('/item',async(req,res)=>{
+mongoose.connect(process.env.Mongo_URI)
+  .then(() => console.log("MongoDB Connected"))
+  .catch((err)=> console.error("MongoDB is not connected:",err));
+
+// const userSchema = new mongoose.Schema({
+//   stud_id: {
+//     type: Number,
+//     required: false,
+//     unique: true
+//   },
+//   name: { type: String, default: 'name' },
+//   email: { type: String, lowercase: false },
+//   password: Number,
+//   status: Boolean
+// });
+// const Item = mongoose.model("items", userSchema)
+// app.post('/add', async (req, res) => {
+//   console.log(req.body);
+//   const user = await Item.create(req.body);
+// })
+// app.get('/add/:id',async(req,res)=>{
+// const users=await Item.findOne({stud_id:req.params.id})
+// res.send(users);
+// });
+
+// app.get('/add',async(req,res)=>{
 //   const users=await Item.find();
 //   res.send(users);
+// })
+const ProductSchema=new mongoose.Schema({
+  id:Number,
+  name:String,
+  price:Number,
+  desc:String
+})
+const Product=mongoose.model("Product",ProductSchema)
+app.post('/addproducts',(req,res)=>{
+  const post=Product.create(req.body);
+})
+
+app.get('/addproducts',(req,res)=>{
+  const prod=Product.find(req.body);
+})
+// app.get('/addProduct/:id',async(req,res)=>{
+//   const prod=await Product.findOne({id:req.params.id})
+//   res.send(prod)
+// })
+// app.put('addproduct/:id',async(req,res)=>{
+//   const prod=await Product.findOneAndUpdate
 // })
 
 // const register=mongoose.model("register",userSchema)
@@ -396,3 +430,72 @@ app.post('/add', async (req, res) => {
 //   res.send(users);
 // })
 
+
+
+
+
+
+// app.get('/products',(req,res)=>{
+// res.json([
+//     {
+//      "id": 1,
+//       "name": "Wireless Headphones",
+//       "category": "Electronics",
+//      " price": 1499,
+//       "oldPrice": 2499,
+//      " rating": 4.5,
+//      " image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+//     },
+//     {
+//       "id": 2,
+//       "name": "Smart Watch",
+//       "category": "Electronics",
+//       "price": 2499,
+//      "oldPrice": 3999,
+//       "rating": 4.6,
+//       "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+//     },
+//     {
+//       "id": 3,
+//       "name": "Running Shoes",
+//      "category": "Fashion",
+//       "price": 1999,
+//       "oldPrice": 2999,
+//      "rating": 4.7,
+//       "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+//     },
+//     {
+//       id: 4,
+//      "name": "Backpack",
+//       "category": "Accessories",
+//       "price": 999,
+//       "oldPrice": 1499,
+//       "rating": 4.5,
+//       "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"
+//     }
+//   ])
+// })
+
+// const User = mongoose.model("User", {
+//   email: String,
+//   password: String
+// })
+
+
+// app.post("/register", async (req, res) => {
+//   const user = new User(req.body);
+//   await user.save();
+//   res.json({ message: "Registered Successfully" });
+// });
+
+
+// app.post("/login", async (req, res) => {
+//   const user = await User.findOne(req.body);
+
+//   if (!user)
+//     return res.status(401).json({ message: "Invalid Login" });
+
+//   res.json({ message: "Login Successful" });
+// });
+
+// app.listen(5000, () => console.log("Server Running"));
